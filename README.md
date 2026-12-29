@@ -2,6 +2,10 @@
 
 A modular, event-driven HTTP/1.1 server written from scratch in C11 using Linux `epoll` (`EPOLLET | EPOLLONESHOT`), a bounded POSIX thread pool, and zero-copy `sendfile(2)` static file serving.
 
+## Preview
+
+![http-server live endpoint demo](docs/preview.png)
+
 ## Architecture
 
 ```
