@@ -66,6 +66,18 @@ make test
 make bench
 ```
 
-Sample benchmark (`32` concurrent Python `http.client` threads × `250` keep-alive requests = `8,000` requests):
-- **Throughput**: `526.8 req/sec`
-- **Latency**: `p50=42.560 ms`, `p95=156.074 ms`, `p99=234.285 ms` *(client-side limited by Python `http.client`)*
+### Release benchmark results
+
+The benchmark ran on December 29, 2026 against commit `176cdb7`, using the `-O2` release build from `make bench`.
+
+- **Hardware** — AMD A6-9220e, 2 cores and 2 hardware threads, with 7.2 GiB of RAM visible to the OS.
+- **Software** — Debian 13.8 (x86-64), Linux `6.12.122+deb13-amd64`, GCC 14.2.0, and Python 3.13.5.
+- **Workload** — Four server workers and 32 Python `http.client` threads on the same machine over loopback. Each client sent 250 sequential HTTP/1.1 `GET /health` requests over a persistent connection, for 8,000 requests per run.
+
+| Run | Elapsed (s) | Throughput (req/s) | p50 (ms) | p95 (ms) | p99 (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 4.169 | 1,918.9 | 12.746 | 40.412 | 60.294 |
+| 2 | 4.005 | 1,997.6 | 12.516 | 37.740 | 55.069 |
+| 3 | 3.802 | 2,104.4 | 11.325 | 35.882 | 60.448 |
+
+Median throughput across the three runs was **1,997.6 req/s**. Latencies are client-observed round trips for `/health`, including reading the response body.
