@@ -11,7 +11,10 @@ import subprocess
 import time
 
 PORT = 18081
-SERVER_BIN = os.path.join(os.path.dirname(__file__), "..", "build", "http-server")
+SERVER_BIN = os.environ.get(
+    "HTTP_SERVER_BIN",
+    os.path.join(os.path.dirname(__file__), "..", "build", "http-server"),
+)
 DOC_ROOT = os.path.join(os.path.dirname(__file__), "..", "www")
 
 CONCURRENCY = 32

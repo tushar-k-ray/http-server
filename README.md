@@ -34,6 +34,7 @@ make release
 
 # Debug build with AddressSanitizer & UndefinedBehaviorSanitizer
 make debug
+./build/debug/http-server -p 8080 -w 4 -d ./www -t 30
 ```
 
 ### CLI Flags
@@ -57,6 +58,9 @@ make test-unit
 
 # Run Python end-to-end integration tests (ASan + UBSan + clean SIGTERM leak check)
 make test-integration
+
+# Run both suites, as in the GitHub Actions CI workflow
+make test
 
 # Run keep-alive benchmark (release build)
 make bench
