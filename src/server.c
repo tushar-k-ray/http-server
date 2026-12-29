@@ -365,8 +365,10 @@ void server_run(server_t *srv) {
             uint32_t ev = events[i].events;
 
             if (fd == srv->stop_event_fd) {
-                uint64_t val;
-                (void)read(srv->stop_event_fd, &val, sizeof(val));
+                eventfd_t count;
+                if (eventfd_read(fd, &count) < 0 && errno != EAGAIN && errno != EINTR) {
+                    LOG_WARN("eventfd_read() during shutdown failed: %s", strerror(errno));
+                }
                 atomic_store(&srv->running, false);
                 break;
             }
