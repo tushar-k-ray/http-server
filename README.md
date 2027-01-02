@@ -8,19 +8,7 @@ A modular, event-driven HTTP/1.1 server written from scratch in C11 using Linux 
 
 ## Architecture
 
-```
-Clients (TCP)
-   │
-   ▼ accept4(SOCK_NONBLOCK)
-Main Reactor Thread (epoll_wait) ◄── SIGINT / SIGTERM (eventfd)
-   │
-   ├──► Bounded Thread-Safe Task Queue (pthread_mutex + pthread_cond)
-   │       ├──► Worker 1 ──► parse -> route -> write / sendfile(2) ──► re-arm EPOLLONESHOT
-   │       ├──► Worker 2
-   │       └──► Worker N
-   │
-   └──► Idle Connection Sweeper (atomic in_flight guard)
-```
+![http-server architecture diagram](docs/architecture.png)
 
 ### Key Design Highlights
 - **Reactor + Worker Pool (`EPOLLET | EPOLLONESHOT`)**: Edge-triggered `epoll` with `EPOLLONESHOT` ensures a socket is never processed concurrently by two worker threads.
